@@ -1,6 +1,6 @@
 # ORCS Humanoid Dodge Lab
 
-A reproducible humanoid robotics control, evaluation, and interactive 3D visualization project built directly on [`lok-i/orcs`](https://github.com/lok-i/orcs) (*Optimize, Retarget, Control Suite* — Unitree G1 flat-hand humanoid with frozen **GEAR-SONIC** whole-body control and rank-16 **LoRA** adaptation).
+A reproducible humanoid robotics control, evaluation, and interactive 3D visualization project inspired from [`lok-i/orcs`](https://github.com/lok-i/orcs) (*Optimize, Retarget, Control Suite* — Unitree G1 flat-hand humanoid with frozen **GEAR-SONIC** whole-body control and rank-16 **LoRA** adaptation).
 
 ## Result Summary — `>= 90%` Accuracy Gate: **PASS**
 

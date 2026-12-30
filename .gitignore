@@ -1,0 +1,16 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Upstream lok-i/orcs checkout & pinned dependencies (cloned separately; see README.md)
+orcs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

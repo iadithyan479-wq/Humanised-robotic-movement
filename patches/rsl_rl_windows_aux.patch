@@ -1,0 +1,31 @@
+diff --git a/rsl_rl/algorithms/__init__.py b/rsl_rl/algorithms/__init__.py
+index cb88831..19051c0 100644
+--- a/rsl_rl/algorithms/__init__.py
++++ b/rsl_rl/algorithms/__init__.py
+@@ -7,6 +7,9 @@
+ 
+ from .distillation import Distillation
+ from .ppo import PPO
+-from .ppo_aux import PPOAux
++try:
++    from .ppo_aux import PPOAux
++except ModuleNotFoundError:
++    PPOAux = None  # type: ignore[assignment,misc]
+ 
+ __all__ = ["PPO", "Distillation", "PPOAux"]
+diff --git a/rsl_rl/extensions/__init__.py b/rsl_rl/extensions/__init__.py
+index 9f8fe0e..e933c58 100644
+--- a/rsl_rl/extensions/__init__.py
++++ b/rsl_rl/extensions/__init__.py
+@@ -5,7 +5,10 @@
+ 
+ """Extensions for the learning algorithms."""
+ 
+-from .aux import AuxObjective, LatentFdAux, StateFdAux
++try:
++    from .aux import AuxObjective, LatentFdAux, StateFdAux
++except ModuleNotFoundError:
++    AuxObjective = LatentFdAux = StateFdAux = None  # type: ignore[assignment,misc]
+ from .rnd import RandomNetworkDistillation, resolve_rnd_config
+ from .symmetry import Symmetry, resolve_symmetry_config
+ 

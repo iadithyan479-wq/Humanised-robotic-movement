@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ORCS Humanoid Dodge Lab — Interactive 3D Replay &amp; Benchmark</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>ORCS Humanoid Dodge Lab <code>lok-i/orcs</code></h1>
+        <p>Unitree G1 flat-hand • Frozen GEAR-SONIC WBC + Rank-16 LoRA Adapter • Real MuJoCo / Warp Evaluation</p>
+      </div>
+      <div id="gateBadge" class="gate-badge">LOADING…</div>
+    </header>
+
+    <section id="kpiGrid" class="kpi-grid"></section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2>Interactive 3D Unitree G1 Replay</h2>
+        <p class="hint">Drag to orbit • Scroll to zoom • Real recorded MuJoCo coordinates &amp; throw trajectories (100% offline).</p>
+        <div id="replayTabs" class="replay-tabs"></div>
+        <div class="canvas-wrap">
+          <canvas id="simCanvas"></canvas>
+          <div class="hud-overlay">
+            <div id="hudTelemetry" class="hud-pill"></div>
+            <div id="hudBadge" class="event-chip">READY</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="playPauseBtn" class="ctrl-btn primary">Pause</button>
+          <button id="stepBackBtn" class="ctrl-btn">−1</button>
+          <button id="stepFwdBtn" class="ctrl-btn">+1</button>
+          <input id="scrubber" type="range" min="0" max="100" value="0">
+          <select id="speedSelect" class="ctrl-btn" aria-label="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+          <button id="resetCamBtn" class="ctrl-btn">Reset Cam</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Synchronized Telemetry &amp; Events</h2>
+        <p class="hint">Closest link-to-ball surface clearance and LoRA action departure norm across the episode.</p>
+        <div class="spark-box">
+          <div class="spark-title"><span>Closest Link Surface Clearance (m)</span><span class="sky">dashed = 0.15 m</span></div>
+          <svg id="clearanceSpark" class="spark-svg"></svg>
+        </div>
+        <div class="spark-box">
+          <div class="spark-title"><span>Action L2 Norm ||a_t||₂</span><span class="green">joint delta magnitude</span></div>
+          <svg id="actionSpark" class="spark-svg"></svg>
+        </div>
+        <div class="spark-box">
+          <div class="spark-title"><span>Episode Event Log</span><span>launch / dodge / hit</span></div>
+          <div id="eventFeed" class="event-feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>Primary Ablation — Official ORCS Nominal Eval</h2>
+        <p class="hint">Paired seeds comparing released LoRA policy vs. untrained frozen bases &amp; passive stander (95% Wilson CI).</p>
+        <svg id="primaryChart" class="chart-svg"></svg>
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th><th>Eps</th><th>Survival</th><th>Throws</th><th>H/F</th><th>Return</th><th>Alive</th>
+            </tr>
+          </thead>
+          <tbody id="primaryTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Sim2Real &amp; OOD Stress Robustness</h2>
+        <p class="hint">Honest boundary testing of the released LoRA policy under noise, faster throws, wide cones, and rapid barrage.</p>
+        <svg id="stressChart" class="chart-svg"></svg>
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th><th>Eps</th><th>Survival</th><th>Throw Dodge</th><th>H/F</th><th>≥90%?</th>
+            </tr>
+          </thead>
+          <tbody id="stressTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>LoRA Adapter Weight Audit (model_7500.pt)</h2>
+        <p class="hint">Scaled ΔW = (B·A) / r Frobenius norm and SVD effective rank across all 7 decoder layers.</p>
+        <svg id="loraChart" class="chart-svg" style="height:225px"></svg>
+      </div>
+
+      <div class="card">
+        <h2>Verification &amp; Reproducibility Audit</h2>
+        <p class="hint">Cryptographic SHA-256, pinned dependency SHAs, task registration, and runtime stack checks.</p>
+        <div id="integrityList" class="checks-list"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Native MuJoCo RGB Renders</h2>
+      <p class="hint">Rendered directly from <code>mujoco.Renderer</code> using the compiled ORCS flat-hand Unitree G1 + ball XML.</p>
+      <div class="media-grid">
+        <div class="media-tile">
+          <img src="../results/replay_release_best_dodge.gif" alt="LoRA Release Clean Multi-Dodge GIF">
+          <div class="cap"><strong>LoRA Release - Clean Multi-Dodge</strong> (real MuJoCo physics replay)</div>
+        </div>
+        <div class="media-tile">
+          <img src="../results/replay_initial_hit.gif" alt="Frozen SONIC Base Untrained Hit GIF">
+          <div class="cap"><strong>Frozen SONIC Base (zero-init LoRA)</strong> - fails to dodge incoming ball</div>
+        </div>
+        <div class="media-tile">
+          <img src="../results/replay_release_failure.gif" alt="LoRA Release Failure Case GIF">
+          <div class="cap"><strong>LoRA Release - Failure Case (Transparent Error Analysis)</strong> - rare hit case</div>
+        </div>
+      </div>
+      <div style="margin-top:14px" class="media-tile">
+        <img src="../results/strip_release_best_dodge.png" alt="MuJoCo Keyframe Strip">
+        <div class="cap"><strong>Keyframe Action Strip</strong> - ±0.24 s around closest incoming throw (<code>Orcs-Dodge-AdaptSonic</code>)</div>
+      </div>
+      <div style="margin-top:14px" class="media-tile">
+        <img src="../results/strip_release_failure.png" alt="MuJoCo Failure Keyframe Strip">
+        <div class="cap"><strong>Failure Case Strip</strong> - closest approach leading to ball contact on 1 of the 3 missed throws (out of 189 resolved)</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>ORCS Humanoid Dodge Lab • Built on <code>lok-i/orcs</code> (BSD-3-Clause)</span>
+      <span>Live viewer: <code>python launch_viewer.py play --agent release --viewer native</code></span>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+[
+  {
+    "id": "release_best_dodge",
+    "label": "LoRA Release \u2014 Clean Multi-Dodge",
+    "file": "release_best_dodge.npz",
+    "policy_id": "release",
+    "scenario_id": "nominal_eval",
+    "seed": 202,
+    "env_index": 8,
+    "outcome": "survived",
+    "steps": 500,
+    "duration_s": 10.0,
+    "return": 9.173,
+    "throws_launched": 5,
+    "dodges": 5,
+    "hits": 0,
+    "ball_radius_m": 0.127,
+    "body_names": [
+      "pelvis",
+      "torso_link",
+      "left_hip_pitch_link",
+      "left_knee_link",
+      "left_ankle_roll_link",
+      "right_hip_pitch_link",
+      "right_knee_link",
+      "right_ankle_roll_link",
+      "left_shoulder_roll_link",
+      "left_elbow_link",
+      "left_wrist_yaw_link",
+      "right_shoulder_roll_link",
+      "right_elbow_link",
+      "right_wrist_yaw_link"
+    ],
+    "events": [
+      {
+        "step": 87,
+        "t": 1.74,
+        "event": "launch"
+      },
+      {
+        "step": 137,
+        "t": 2.74,
+        "event": "dodge"
+      },
+      {
+        "step": 225,
+        "t": 4.5,
+        "event": "launch"
+      },
+      {
+        "step": 275,
+        "t": 5.5,
+        "event": "dodge"
+      },
+      {
+        "step": 298,
+        "t": 5.96,
+        "event": "launch"
+      },
+      {
+        "step": 348,
+        "t": 6.96,
+        "event": "dodge"
+      },
+      {
+        "step": 348,
+        "t": 6.96,
+        "event": "launch"
+      },
+      {
+        "step": 398,
+        "t": 7.96,
+        "event": "dodge"
+      },
+      {
+        "step": 428,
+        "t": 8.56,
+        "event": "launch"
+      },
+      {
+        "step": 478,
+        "t": 9.56,
+        "event": "dodge"
+      },
+      {
+        "step": 499,
+        "t": 9.98,
+        "event": "timeout"
+      }
+    ],
+    "stride": 2,
+    "dt_s": 0.04
+  },
+  {
+    "id": "release_failure",
+    "label": "LoRA Release \u2014 Failure Case (Ball Hit)",
+    "file": "release_failure.npz",
+    "policy_id": "release",
+    "scenario_id": "nominal_eval",
+    "seed": 404,
+    "env_index": 7,
+    "outcome": "hit",
+    "steps": 390,
+    "duration_s": 7.8,
+    "return": 7.642,
+    "throws_launched": 3,
+    "dodges": 2,
+    "hits": 1,
+    "ball_radius_m": 0.127,
+    "body_names": [
+      "pelvis",
+      "torso_link",
+      "left_hip_pitch_link",
+      "left_knee_link",
+      "left_ankle_roll_link",
+      "right_hip_pitch_link",
+      "right_knee_link",
+      "right_ankle_roll_link",
+      "left_shoulder_roll_link",
+      "left_elbow_link",
+      "left_wrist_yaw_link",
+      "right_shoulder_roll_link",
+      "right_elbow_link",
+      "right_wrist_yaw_link"
+    ],
+    "events": [
+      {
+        "step": 101,
+        "t": 2.02,
+        "event": "launch"
+      },
+      {
+        "step": 151,
+        "t": 3.02,
+        "event": "dodge"
+      },
+      {
+        "step": 201,
+        "t": 4.02,
+        "event": "launch"
+      },
+      {
+        "step": 251,
+        "t": 5.02,
+        "event": "dodge"
+      },
+      {
+        "step": 346,
+        "t": 6.92,
+        "event": "launch"
+      },
+      {
+        "step": 389,
+        "t": 7.78,
+        "event": "hit"
+      }
+    ],
+    "stride": 2,
+    "dt_s": 0.04
+  },
+  {
+    "id": "initial_hit",
+    "label": "Frozen SONIC Base \u2014 Untrained Hit",
+    "file": "initial_hit.npz",
+    "policy_id": "initial",
+    "scenario_id": "nominal_eval",
+    "seed": 101,
+    "env_index": 13,
+    "outcome": "hit",
+    "steps": 226,
+    "duration_s": 4.52,
+    "return": 5.13,
+    "throws_launched": 1,
+    "dodges": 0,
+    "hits": 1,
+    "ball_radius_m": 0.127,
+    "body_names": [
+      "pelvis",
+      "torso_link",
+      "left_hip_pitch_link",
+      "left_knee_link",
+      "left_ankle_roll_link",
+      "right_hip_pitch_link",
+      "right_knee_link",
+      "right_ankle_roll_link",
+      "left_shoulder_roll_link",
+      "left_elbow_link",
+      "left_wrist_yaw_link",
+      "right_shoulder_roll_link",
+      "right_elbow_link",
+      "right_wrist_yaw_link"
+    ],
+    "events": [
+      {
+        "step": 196,
+        "t": 3.92,
+        "event": "launch"
+      },
+      {
+        "step": 225,
+        "t": 4.5,
+        "event": "hit"
+      }
+    ],
+    "stride": 2,
+    "dt_s": 0.04
+  },
+  {
+    "id": "zero_stander",
+    "label": "Zero-Action Stander \u2014 Passive Baseline",
+    "file": "zero_stander.npz",
+    "policy_id": "zero",
+    "scenario_id": "nominal_eval",
+    "seed": 101,
+    "env_index": 5,
+    "outcome": "hit",
+    "steps": 493,
+    "duration_s": 9.86,
+    "return": 8.819,
+    "throws_launched": 3,
+    "dodges": 2,
+    "hits": 1,
+    "ball_radius_m": 0.127,
+    "body_names": [
+      "pelvis",
+      "torso_link",
+      "left_hip_pitch_link",
+      "left_knee_link",
+      "left_ankle_roll_link",
+      "right_hip_pitch_link",
+      "right_knee_link",
+      "right_ankle_roll_link",
+      "left_shoulder_roll_link",
+      "left_elbow_link",
+      "left_wrist_yaw_link",
+      "right_shoulder_roll_link",
+      "right_elbow_link",
+      "right_wrist_yaw_link"
+    ],
+    "events": [
+      {
+        "step": 170,
+        "t": 3.4,
+        "event": "launch"
+      },
+      {
+        "step": 220,
+        "t": 4.4,
+        "event": "dodge"
+      },
+      {
+        "step": 337,
+        "t": 6.74,
+        "event": "launch"
+      },
+      {
+        "step": 387,
+        "t": 7.74,
+        "event": "dodge"
+      },
+      {
+        "step": 462,
+        "t": 9.24,
+        "event": "launch"
+      },
+      {
+        "step": 492,
+        "t": 9.84,
+        "event": "hit"
+      }
+    ],
+    "stride": 2,
+    "dt_s": 0.04
+  }
+]
